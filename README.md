@@ -29,9 +29,21 @@ O `/poteto-mode` escolhe um conforme o pedido. Muda o que se mede antes e o que 
 | [performance](.claude/skills/poteto-mode/playbooks/performance.md) | número medido, fora da meta | meta atingida na mesma medição |
 | [backport](.claude/skills/poteto-mode/playbooks/backport.md) | falha no cliente, passa na versão corrigida | passa na versão do cliente |
 
+## Specs, features e tasks
+
+Em bug e feature, o plano é quebrado antes de implementar. Cada task gera um commit, e a validação cresce com o nível:
+
+| nível | validação |
+| --- | --- |
+| task | build, testes, critério de pronto e escopo do diff |
+| feature | cenários dela na aplicação rodando |
+| spec | caso completo com vizinhos, `interrogate`, verificação final e a sua autorização |
+
+O andamento fica em `.lstack/<id>/tasks.md`, e `/poteto-mode continuar <id>` retoma da task certa. Bug pequeno costuma ter uma feature e 1 a 3 tasks.
+
 ## Fluxo de bug e feature
 
-Em feature, a aprovação vem depois da `arena`, já com o plano escolhido.
+Em feature, a aprovação vem depois da quebra, já com o plano e as tasks.
 
 ```mermaid
 flowchart TD
@@ -42,11 +54,16 @@ flowchart TD
     A -->|bug| B[how] --> C[why] --> D[caso de reprodução]
     D --> E{reproduz?}
     E -->|não| X
-    E -->|sim| P1([você aprova]) --> F[arena] --> G[implementa]
-    G --> H{verifica}
-    H -->|FAIL| G
-    H -->|PASS| I[interrogate]
-    I -->|achado| G
+    E -->|sim| P1([você aprova]) --> F[arena] --> Q[quebra em features e tasks]
+    Q --> G[implementa a task] --> T{build, testes e critério}
+    T -->|falha| G
+    T -->|ok, um commit| M{última da feature?}
+    M -->|não, próxima task| G
+    M -->|sim| H{verifica na aplicação}
+    H -->|FAIL, task de correção| G
+    H -->|PASS, próxima feature| G
+    H -->|PASS em todas| I[interrogate]
+    I -->|achado, task de correção| G
     I --> J[verificação final] --> P2([você autoriza]) --> K[PR com evidências]
 ```
 

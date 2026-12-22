@@ -12,6 +12,7 @@ Tire as seções que não se aplicam ao playbook. Em refatoração e performance
 - **Causa raiz:** com `arquivo:linha`.
 - **Por que era assim:** PR ou commit de origem e a restrição que foi mantida.
 - **Solução:** a proposta escolhida e por que as outras ficaram de fora.
+- **Tasks:** tabela com feature, task, commit e validação, na ordem dos commits. Só se houve quebra. Use os SHAs que estão na branch.
 - **Como reproduzir:** os passos do caso.
 - **Evidências:** tabela antes e depois, com o SHA de cada execução.
 - **Teste de regressão:** nome do teste, com a saída falhando antes e passando depois. Sem teste, o motivo.

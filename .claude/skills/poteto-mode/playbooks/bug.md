@@ -16,4 +16,5 @@
    - **Há:** o projeto já testa esse trecho, ou dá para testar sem montar infraestrutura. Diga o arquivo, o cenário e o comando. O teste descreve o comportamento esperado, não a implementação.
    - **Não há:** exigiria simular quase tudo, depende de tempo ou de ambiente, ou precisa de estrutura nova. Não force: diga o motivo, que vai para o PR. O caso de reprodução continua sendo a prova.
 8. **Soluções:** skill `arena`. Com um só caminho razoável, ela dispensa os três agentes e entrega o plano direto.
-9. Siga a **Entrega**. Com teste, o implementador faz o commit do teste falhando antes do commit da correção.
+9. **Quebrar:** siga a **Quebra em spec, features e tasks** do `/poteto-mode`. A spec é a causa raiz registrada no `estado.md` mais o caso de reprodução. Quase sempre é uma feature só, com 1 a 3 tasks. Com teste de regressão, ele é a primeira task, com commit próprio, antes da correção. Mostre a quebra e siga, sem nova parada.
+10. Siga a **Entrega**.
