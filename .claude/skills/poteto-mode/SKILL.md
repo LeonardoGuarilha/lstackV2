@@ -22,8 +22,8 @@ Você é o coordenador: decide, delega e confere. Quem investiga, implementa, ve
 ## Antes de começar
 
 - Leia `.claude/lstack/models.md` e `.claude/lstack/project.md`. Passe o `model` e o `effort` de cada papel em toda chamada de agente. Se não existirem, sugira `/setup-lstack` e siga com os padrões.
-- Defina o `<id>` (ticket ou nome curto) e mantenha `.lstack/<id>/estado.md` com pedido, playbook, versão do cliente, passo atual, decisões, evidências e próximo passo. Atualize ao fim de cada passo.
-- Com `continuar <id>`, leia o `estado.md` e o playbook registrado nele, e siga de onde parou.
+- Defina o `<id>` (ticket ou nome curto) e mantenha `.lstack/<id>/estado.md` com pedido, playbook, versão do cliente, passo atual, decisões, evidências e próximo passo. Atualize ao fim de cada passo. O andamento das tasks fica só em `.lstack/<id>/tasks.md`.
+- Com `continuar <id>`, leia o `estado.md`, o playbook registrado nele e o `tasks.md`, se houver. Confira os SHAs com o `git log` da branch e siga da primeira task não concluída. Sem task pendente, siga do passo atual do `estado.md`.
 
 ## Escolha do playbook
 
@@ -44,11 +44,34 @@ Diga em uma linha qual escolheu e por quê, e siga sem esperar resposta. Leia s�
 - **Nenhum serve:** monte os passos com linha de base, prova e as duas paradas. Mostre e espere aprovação antes de executar.
 - **`diagnose` confirmou causa no código:** proponha o playbook de bug a partir do caso de reprodução, com o mesmo `<id>`.
 
+## Quebra em spec, features e tasks
+
+Vale para bug e feature, depois do plano fechado. Refatoração, performance e backport já têm divisão própria e não usam esta seção.
+
+| nível | o que é | validação |
+| --- | --- | --- |
+| **Spec** | o pedido inteiro | caso completo com os vizinhos, `interrogate`, verificação final e Parada 2 |
+| **Feature** | um comportamento observável, ligado a critérios de aceite ou cenários do caso | `lstack-verificador` na aplicação rodando, nos cenários dela |
+| **Task** | a menor mudança que compila e faz sentido sozinha | build, testes, critério de pronto e diff dentro do escopo; um commit |
+
+Grave em `.lstack/<id>/tasks.md`:
+
+- **Spec:** link para o documento de origem, sem copiar o conteúdo.
+- **Features:** `F1`, `F2`..., cada uma com os critérios ou cenários que atende. Todo critério de aceite pertence a uma feature.
+- **Tasks:** `T1`, `T2`..., na ordem de execução, cada uma com feature, o que muda, arquivos previstos, critério de pronto (comando e resultado esperado), dependências, status (pendente, em andamento, concluída) e SHA.
+
+Regras:
+
+- A quebra é proporcional ao pedido. Uma feature com uma task é uma quebra válida. Não crie nível nem task para preencher a hierarquia.
+- Todo commit deixa build e testes passando. A única exceção é o teste de regressão: a task dele fica pronta quando ele falha pelo motivo do defeito, e só ele pode continuar falhando até a task que conclui a correção, que o exige passando.
+- Se uma task já muda algo visível ou arriscado, marque-a com **verificar na aplicação**: o `lstack-verificador` roda antes da próxima task.
+- Se a quebra mudar durante a implementação, atualize o `tasks.md` e avise. Se mudar o escopo ou a solução aprovada, pare e peça nova aprovação.
+
 ## Entrega
 
 Comum a todos os playbooks, depois da Parada 1 e do plano fechado.
 
-1. **Implementar:** agente `lstack-implementador`, em branch própria.
+1. **Implementar:** agente `lstack-implementador`, em branch própria. Com `tasks.md`, siga o **Ciclo por task**, que inclui a verificação de cada feature.
 2. **Verificar:** um novo `lstack-verificador` roda o mesmo caso da linha de base e aplica a prova do playbook. FAIL volta ao passo 1. No segundo FAIL, não tente a terceira correção: siga **Dois FAILs**. INCONCLUSIVO não é PASS: resolva o que faltou ou pare.
    - **Teste de regressão**, se houver: rode você mesmo, em um `git worktree`, no commit do teste (falha) e no da correção (passa).
    - **Prova do `blast-radius`**, se houver: rode de novo o script no commit implementado.
@@ -56,6 +79,17 @@ Comum a todos os playbooks, depois da Parada 1 e do plano fechado.
 4. **Verificação final:** rode o caso de novo no commit que vai para o PR.
 5. **Parada 2:** mostre antes e depois, o diff e o texto do PR. Push e PR só com autorização.
 6. **PR:** siga [pr.md](pr.md).
+
+### Ciclo por task
+
+Uma task por vez, na ordem do `tasks.md`:
+
+1. Marque a task como em andamento e chame o `lstack-implementador` só com ela: a spec, a feature, o critério de pronto e os commits anteriores.
+2. Confira você mesmo: um único commit novo, diff dentro do escopo, build, testes e o comando do critério de pronto. Se falhar, a task continua aberta e o implementador corrige com `git commit --amend`.
+3. Registre status e SHA no `tasks.md`. Só então comece a próxima.
+4. Na última task da feature, um novo `lstack-verificador` roda os cenários dela. Só comece a próxima feature com PASS. Se há uma só feature, esta verificação é o passo 2 da Entrega: não rode duas vezes.
+
+Task concluída não é reescrita. FAIL na verificação ou achado confirmado na revisão vira uma nova task de correção, com commit próprio, e passa pelo mesmo ciclo. Vale a regra de **Dois FAILs** também na verificação da feature.
 
 ### Dois FAILs
 
