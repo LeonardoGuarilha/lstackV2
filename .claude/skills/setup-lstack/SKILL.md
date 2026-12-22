@@ -18,7 +18,7 @@ disable-model-invocation: true
 | implementador | poteto-mode | opus | high |
 | verificador | verificação | sonnet | high |
 | revisor-coerencia | interrogate | opus | high |
-| revisor-quebra | interrogate | fable | high |
+| revisor-quebra | interrogate, blast-radius | fable | high |
 
 A tabela é o preset **Equilibrado**. Pergunte com `AskUserQuestion`:
 

@@ -12,6 +12,7 @@ Use como lista de partida, não como resposta. Uma hipótese só entra no difere
 | em certo horário | job agendado, backup, varredura do antivírus, carga, rotação de log |
 | começou numa data | mudança: versão nossa, Windows Update, atualização do antivírus, equipamento novo, troca de rede ou certificado |
 | todos os clientes a partir de uma versão | regressão no código (rode **why** e considere `git bisect` com o caso) |
+| trava, CPU alta ou processo que cai | deadlock, laço, async bloqueado, exceção não tratada (veja [forensics-dotnet.md](forensics-dotnet.md)) |
 | piora com o tempo desde o restart | vazamento de memória ou handles, fila crescendo, tabela crescendo sem índice |
 | funciona como administrador e falha como serviço | permissões da conta de serviço, unidade mapeada, perfil do usuário, UAC |
 

@@ -83,6 +83,7 @@ Antes de pedir coleta ao cliente, esgote o que roda localmente. Para executar a 
 - **Código:** provoque o ponto de falha (timeout curto, arquivo travado, permissão negada, cultura `pt-BR`, string longa) e compare mensagem e log.
 - **Banco:** rode as consultas com o volume do cenário.
 - **Versão:** a mesma entrada na versão do cliente e na última.
+- **Processo:** em travamento, CPU alta, memória crescendo ou queda, capture e leia dump ou trace conforme [references/forensics-dotnet.md](references/forensics-dotnet.md). Se o cliente já mandou um, comece por ele.
 
 Uma hipótese só é **confirmada** quando o sintoma é reproduzido com a mesma assinatura, ou um dado do cliente prova a cadeia causal. Plausibilidade não confirma nada.
 
@@ -94,6 +95,7 @@ Para o que só o ambiente do cliente decide, escreva `.lstack/<id>/coleta.md`:
 - **Cada item:** o que verificar, o comando exato e como ler o resultado ("se aparecer X, H3 confirmada; se não, caem H3 e H5").
 - **Somente leitura.** Nada que altere configuração, reinicie serviço, apague arquivo ou desligue antivírus. Se um teste exigir mudança, separe e marque **"mudança no cliente, requer aprovação"**, com o passo para desfazer.
 - Quando ajudar, um `coleta.ps1` que só lê e gera um zip. Base em [references/collect-windows.md](references/collect-windows.md).
+- **Dump e trace de processo** ficam fora do `coleta.ps1`: pausam a aplicação e carregam dado sensível. Siga [references/forensics-dotnet.md](references/forensics-dotnet.md) e marque **"impacto no cliente, requer aprovação"**.
 
 ## 7. Relatório
 
@@ -113,6 +115,6 @@ Rotule cada afirmação: `reproduzido`, `testado localmente`, `lido no código`,
 
 Com `continuar <id>`, leia `estado.md` e `diagnostico.md`, acrescente os fatos novos e refaça o passo 4 só com eles. Não recomece.
 
-- **Causa no código:** sugira o fluxo de bug do `/poteto-mode`, sem iniciar. O mapa, o mecanismo e a checagem que confirmou adiantam a investigação e o caso de reprodução.
+- **Causa no código:** sugira o playbook de bug do `/poteto-mode`, sem iniciar. O mapa, o mecanismo e a checagem que confirmou adiantam a investigação e o caso de reprodução.
 - **Ambiente ou configuração:** entregue a correção operacional (o que mudar, como validar, como desfazer). Se o sistema deveria ter avisado, proponha a melhoria do item 7.
 - **Dado** (fora do padrão, vindo de equipamento): diga se viola a norma (cite a seção se tiver certeza) ou se é válido e o sistema deveria aceitar. No segundo caso é bug.
