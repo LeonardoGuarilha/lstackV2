@@ -6,12 +6,15 @@ Revise cada evidência. Remova dado de cliente ou de pessoa, senha, token, IP e 
 
 ## Corpo do PR
 
+Tire as seções que não se aplicam ao playbook. Em refatoração e performance, "Causa raiz" vira o motivo da mudança ou o gargalo medido.
+
 - **Problema:** sintoma e versão do cliente.
 - **Causa raiz:** com `arquivo:linha`.
 - **Por que era assim:** PR ou commit de origem e a restrição que foi mantida.
 - **Solução:** a proposta escolhida e por que as outras ficaram de fora.
 - **Como reproduzir:** os passos do caso.
 - **Evidências:** tabela antes e depois, com o SHA de cada execução.
+- **Teste de regressão:** nome do teste, com a saída falhando antes e passando depois. Sem teste, o motivo.
 - **Riscos e o que não foi testado.**
 
 ## Anexos

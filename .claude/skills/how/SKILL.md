@@ -1,6 +1,6 @@
 ---
 name: how
-description: Investiga como um fluxo funciona de ponta a ponta e qual é a causa raiz de um comportamento. Use em "como funciona", "o que está acontecendo" ou na fase de investigação de um bug. Não altera código.
+description: Investiga como um fluxo funciona de ponta a ponta e qual é a causa raiz de um comportamento. Use em "como funciona", "o que está acontecendo", "onde isso deve ficar", "em qual camada ou projeto isso entra" ou na fase de investigação de um bug. Não altera código.
 argument-hint: "<fluxo, sintoma ou pergunta>"
 ---
 
@@ -23,6 +23,7 @@ Delegue ao agente `lstack-investigador` (papel `investigador` em `.claude/lstack
 - Causa raiz, marcada como **provada** ou **provável**.
 - Hipóteses descartadas e o motivo.
 - O que precisa existir para o erro acontecer: dados, volume, configuração, perfil.
+- Se a pergunta é onde o código deve ficar: a camada ou o projeto recomendado, quem já é dono de responsabilidade parecida (`arquivo:linha`) e por que não nos outros lugares possíveis.
 
 ## Fora do código
 

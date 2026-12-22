@@ -1,6 +1,6 @@
 ---
 name: poteto-mode
-description: Coordenador do LStack. Recebe um pedido genérico (bug, feature, problema em cliente) e conduz o fluxo usando as skills e os agentes.
+description: Coordenador do LStack. Recebe um pedido genérico (bug, feature, refatoração, performance, backport, problema em cliente), escolhe o playbook e conduz o fluxo usando as skills e os agentes.
 disable-model-invocation: true
 argument-hint: "<pedido ou ticket> | continuar <id>"
 ---
@@ -13,46 +13,58 @@ Você é o coordenador: decide, delega e confere. Quem investiga, implementa, ve
 
 ## Regras
 
-1. Sem reprodução não há correção. Se não reproduzir, pare e diga o que falta.
+1. Sem linha de base não há mudança. Cada playbook define a sua; em bug, é a reprodução. Se não conseguir, pare e diga o que falta.
 2. Toda afirmação tem evidência: `arquivo:linha`, saída de comando, log, consulta ou captura.
 3. Quem implementa não verifica nem revisa.
-4. Teste unitário passando não prova que o bug foi corrigido. A prova é a aplicação rodando.
+4. Teste unitário passando não prova o resultado. A prova é a aplicação rodando.
 5. Subagente começa do zero: passe no prompt o problema, a versão, os caminhos e o que devolver.
 
 ## Antes de começar
 
 - Leia `.claude/lstack/models.md` e `.claude/lstack/project.md`. Passe o `model` e o `effort` de cada papel em toda chamada de agente. Se não existirem, sugira `/setup-lstack` e siga com os padrões.
-- Defina o `<id>` (ticket ou nome curto) e mantenha `.lstack/<id>/estado.md` com pedido, tipo, versão do cliente, fase, decisões, evidências e próximo passo. Atualize ao fim de cada fase.
-- Com `continuar <id>`, leia o `estado.md` e siga de onde parou.
+- Defina o `<id>` (ticket ou nome curto) e mantenha `.lstack/<id>/estado.md` com pedido, playbook, versão do cliente, passo atual, decisões, evidências e próximo passo. Atualize ao fim de cada passo.
+- Com `continuar <id>`, leia o `estado.md` e o playbook registrado nele, e siga de onde parou.
 
-## Fluxo de bug
+## Escolha do playbook
 
-1. **Enquadrar:** sintoma, comportamento esperado, versão do cliente e ambiente. Pergunte só o que bloqueia.
-2. **Investigar:** skill `how`.
-3. **Entender a decisão:** skill `why` no trecho suspeito.
-4. **Caso de reprodução:** skill `creator-verification-skill`.
-5. **Linha de base:** agente `lstack-verificador` roda o caso na versão do cliente. Precisa dar FAIL com o sintoma descrito. Rode também na última versão: se lá passar, ache o commit que corrigiu e proponha backport. Se não reproduzir, use a skill `diagnose` e, com o que ela confirmar, ajuste o caso.
-6. **Parada 1:** mostre causa, evidência e o motivo da lógica atual. Peça aprovação para seguir.
-7. **Soluções:** skill `arena`.
-8. **Implementar:** agente `lstack-implementador`, em branch própria.
-9. **Verificar:** um novo `lstack-verificador` roda o mesmo caso. FAIL volta ao passo 8. No segundo FAIL, pare.
-10. **Revisar:** skill `interrogate`. Achado confirmado volta ao passo 8.
-11. **Verificação final:** rode o caso de novo no commit que vai para o PR.
-12. **Parada 2:** mostre antes e depois, o diff e o texto do PR. Push e PR só com autorização.
-13. **PR:** siga [pr.md](pr.md).
+| pedido | siga |
+| --- | --- |
+| comportamento errado, com sintoma conhecido | [bug](playbooks/bug.md) |
+| comportamento novo ou mudança de regra | [feature](playbooks/feature.md) |
+| mudar a estrutura sem mudar o comportamento | [refatoracao](playbooks/refatoracao.md) |
+| funciona, mas está lento ou consome demais | [performance](playbooks/performance.md) |
+| levar uma correção que já existe para outra versão | [backport](playbooks/backport.md) |
+| falha em cliente, sem causa conhecida | skill `diagnose` |
+| só uma pergunta | "como funciona" é `how`, "por que é assim" é `why`; responda e pare |
 
-## Feature
+Diga em uma linha qual escolheu e por quê, e siga sem esperar resposta. Leia só o playbook escolhido e transforme os passos dele, mais os da Entrega, em lista de tarefas. Não pule passo em silêncio: se um não se aplica, diga o motivo.
 
-Mesmo fluxo, com estas trocas: no passo 1 use a skill `discovery`, que pesquisa o assunto, refina o requisito e fecha os critérios de aceite; os passos seguintes partem de `.lstack/<id>/requisito.md`; `how` mapeia onde a mudança entra; `why` só se mexer em lógica existente; o caso cobre os critérios e as funções vizinhas; a linha de base mostra que a feature ainda não existe.
+- **Pedido misto:** separe e faça um de cada vez, cada um com seu `<id>` e seu PR.
+- **Mudou no meio:** se a evidência mostrar que é outro tipo, avise, registre no `estado.md` e troque de playbook, reaproveitando o que já foi provado.
+- **Nenhum serve:** monte os passos com linha de base, prova e as duas paradas. Mostre e espere aprovação antes de executar.
+- **`diagnose` confirmou causa no código:** proponha o playbook de bug a partir do caso de reprodução, com o mesmo `<id>`.
 
-## Problema em cliente sem causa conhecida
+## Entrega
 
-Use a skill `diagnose`: mapa da rotina, hipóteses em todas as camadas, ranking e roteiro de coleta. Não corrige nada. Quando a causa no código for confirmada, proponha o fluxo de bug a partir do passo 4, reaproveitando o mesmo `<id>`.
+Comum a todos os playbooks, depois da Parada 1 e do plano fechado.
 
-## Só uma pergunta
+1. **Implementar:** agente `lstack-implementador`, em branch própria.
+2. **Verificar:** um novo `lstack-verificador` roda o mesmo caso da linha de base e aplica a prova do playbook. FAIL volta ao passo 1. No segundo FAIL, não tente a terceira correção: siga **Dois FAILs**. INCONCLUSIVO não é PASS: resolva o que faltou ou pare.
+   - **Teste de regressão**, se houver: rode você mesmo, em um `git worktree`, no commit do teste (falha) e no da correção (passa).
+   - **Prova do `blast-radius`**, se houver: rode de novo o script no commit implementado.
+3. **Revisar:** skill `interrogate`. Achado confirmado volta ao passo 1.
+4. **Verificação final:** rode o caso de novo no commit que vai para o PR.
+5. **Parada 2:** mostre antes e depois, o diff e o texto do PR. Push e PR só com autorização.
+6. **PR:** siga [pr.md](pr.md).
 
-"Como funciona" é `how`. "Por que é assim" é `why`. Responda e pare.
+### Dois FAILs
+
+Duas correções que falham na mesma verificação costumam partir da mesma premissa errada.
+
+1. Escreva em uma frase o que as duas assumiram.
+2. Ache uma observação que daria resultado diferente se a premissa fosse falsa e faça-a, com um `lstack-investigador`. Olhe também o que as falhas têm em comum.
+3. Registre no `estado.md` e pare. Mostre as duas tentativas, a premissa, o resultado do teste e o próximo passo que recomenda. Se a premissa caiu, a causa raiz volta a ser hipótese e o recomendado é voltar à investigação.
 
 ## Ritmo
 
-Uma linha de progresso por fase. Fora das duas paradas, pare apenas se não reproduzir, se o FAIL se repetir, se faltar algo que só o usuário tem, ou se a ação for destrutiva ou sair da máquina.
+Uma linha de progresso por passo. Fora das duas paradas e do acordo sobre o requisito em feature, pare apenas se não houver linha de base, se o FAIL se repetir, se nenhum playbook servir, se faltar algo que só o usuário tem, ou se a ação for destrutiva ou sair da máquina.
