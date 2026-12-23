@@ -1,0 +1,7 @@
+[features]
+# Sem a descrição, o Codex só vê o nome das skills e não sabe quando usar cada uma.
+omit_skill_descriptions = false
+
+[agents]
+# O diagnose lança até cinco investigadores em paralelo.
+max_concurrent_threads_per_session = 5

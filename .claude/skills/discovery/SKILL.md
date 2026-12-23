@@ -6,6 +6,8 @@ argument-hint: "<pedido, ticket ou assunto>"
 
 # Discovery
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Pedido: $ARGUMENTS
 
 Delegue ao agente `lstack-discovery` (papel `discovery` em `.claude/lstack/models.md`). Passe o `model` e o `effort` do papel na chamada; sem o arquivo, sugira `/setup-lstack` e siga com o modelo da sessão. Ele começa do zero: passe o pedido completo, o que já se conversou, a versão, os caminhos relevantes e o formato de saída abaixo.

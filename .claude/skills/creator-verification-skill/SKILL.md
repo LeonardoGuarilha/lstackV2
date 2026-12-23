@@ -6,6 +6,8 @@ argument-hint: "<id e descrição do problema, ou vazio para preparar o projeto>
 
 # Creator verification skill
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Alvo: $ARGUMENTS
 
 São duas peças.

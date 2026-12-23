@@ -6,6 +6,8 @@ argument-hint: "<fluxo, sintoma ou pergunta>"
 
 # How
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Alvo: $ARGUMENTS
 
 Delegue ao agente `lstack-investigador` (papel `investigador` em `.claude/lstack/models.md`). Passe o sintoma, a versão do cliente e o que já se sabe.

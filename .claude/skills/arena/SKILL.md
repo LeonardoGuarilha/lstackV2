@@ -6,6 +6,8 @@ argument-hint: "<problema>"
 
 # Arena
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Problema: $ARGUMENTS
 
 Rode na sessão principal.

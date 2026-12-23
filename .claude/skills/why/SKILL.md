@@ -6,6 +6,8 @@ argument-hint: "<arquivo:linha, função ou regra>"
 
 # Why
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Alvo: $ARGUMENTS
 
 Delegue ao agente `lstack-investigador` (papel `investigador`).

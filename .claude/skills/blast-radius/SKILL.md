@@ -6,6 +6,8 @@ argument-hint: "<plano, commits, branch, PR ou diff>"
 
 # Blast radius
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Alvo: $ARGUMENTS (vazio: diff da branch atual contra a branch de destino)
 
 O `how` diz o que o código faz e o `why`, por que ele é assim. Aqui a pergunta é o que a mudança quebra **em outro lugar**. Listar chamadores não basta: o que interessa é a quebra que a busca por texto não mostra.
