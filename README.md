@@ -43,6 +43,12 @@ Em bug e feature, o plano é quebrado antes de implementar. Cada task gera um co
 
 O andamento fica em `.lstack/<id>/tasks.md`, e `/poteto-mode continuar <id>` retoma da task certa. Bug pequeno costuma ter uma feature e 1 a 3 tasks.
 
+## Worktree da implementação
+
+Depois da sua aprovação, a implementação acontece em `.lstack/<id>/worktree`, com branch própria. O seu checkout não troca de branch, e dá para ter mais de um ticket em andamento. Com o PR aberto, a worktree é removida e a branch fica.
+
+O `/setup-lstack` registra em `.claude/lstack/project.md` os arquivos locais a copiar (`appsettings.Development.json`, `.env`) e, se preciso, outro local ou o uso do `checkout atual`. Em projeto já configurado, vale o padrão; se o build depende de arquivo fora do git, acrescente a lista ao `project.md`.
+
 ## Fluxo de bug e feature
 
 Em feature, a aprovação vem depois da quebra, já com o plano e as tasks.
@@ -57,7 +63,7 @@ flowchart TD
     D --> E{reproduz?}
     E -->|não| X
     E -->|sim| P1([você aprova]) --> F[arena] --> Q[quebra em features e tasks]
-    Q --> G[implementa a task] --> T{build, testes e critério}
+    Q --> W[cria a worktree] --> G[implementa a task] --> T{build, testes e critério}
     T -->|falha| G
     T -->|ok, um commit| M{última da feature?}
     M -->|não, próxima task| G

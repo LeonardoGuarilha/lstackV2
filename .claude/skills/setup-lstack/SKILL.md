@@ -43,6 +43,8 @@ Descubra lendo o repositório e pergunte apenas o que não der para descobrir:
 - banco e massa de dados: como restaurar e popular
 - como a aplicação é operada: web, API, desktop, serviço
 - branches de destino e padrão das tags de versão
+- onde implementar: `worktree` (padrão, em `.lstack/<id>/worktree`) ou `checkout atual`, para solução pesada de restaurar ou presa a um caminho fixo, como site no IIS. No Windows, se o caminho estourar o limite de 260 caracteres, registre um local mais curto, com uma pasta por `<id>`. Fora de `.lstack/`, o `uninstall.sh --purge` não remove a worktree
+- arquivos locais fora do git que o build ou os testes exigem (por exemplo, `appsettings.Development.json`, `.env`), para copiar para a worktree, e o comando que restaura os pacotes
 - onde ficam PRs (GitHub com `gh`, Azure DevOps com `az`) e tickets
 
 Grave em `.claude/lstack/project.md`. Nunca grave senha: registre o nome da variável ou do arquivo onde ela está. Adicione `.lstack/` ao `.gitignore`.

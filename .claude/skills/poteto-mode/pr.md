@@ -22,6 +22,6 @@ Tire as seções que não se aplicam ao playbook. Em refatoração e performance
 
 Texto e logs curtos vão no corpo, em blocos `<details>`.
 
-`gh` e `az` não sobem imagem para o corpo do PR. Coloque as capturas já revisadas em `docs/evidencias/<id>/` na branch do PR e referencie por link para o arquivo no commit. Se o time não quiser binário no repositório, deixe os arquivos em `.lstack/<id>/evidencias/` e peça ao usuário para arrastá-los no PR.
+`gh` e `az` não sobem imagem para o corpo do PR. Coloque as capturas já revisadas em `docs/evidencias/<id>/` na branch do PR, pela worktree da implementação, e referencie por link para o arquivo no commit. Se o time não quiser binário no repositório, deixe os arquivos em `.lstack/<id>/evidencias/` e peça ao usuário para arrastá-los no PR.
 
 Depois de um commit só de evidência, o código não pode ter mudado em relação ao SHA verificado. Confira com `git diff`.

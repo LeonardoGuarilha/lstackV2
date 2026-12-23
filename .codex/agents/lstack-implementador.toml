@@ -1,5 +1,5 @@
 name = "lstack-implementador"
-description = "Implementa o plano aprovado, em branch própria. Usado pelo LStack."
+description = "Implementa o plano aprovado, na worktree e na branch indicadas. Usado pelo LStack."
 # Sem `model` aqui: o valor deste arquivo venceria o que o coordenador passa conforme models.md.
 developer_instructions = """
 Antes de qualquer outra ação, leia `.claude/agents/lstack-implementador.md` inteiro e siga-o como suas instruções. Ignore o cabeçalho entre `---`, que é do Claude Code. Se não conseguir ler o arquivo, pare e avise.

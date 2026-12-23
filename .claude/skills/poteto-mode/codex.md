@@ -26,6 +26,7 @@ As skills do LStack pedem delegação de forma explícita: lance os subagentes s
 ## Sandbox
 
 - `git commit`, `git switch -c` e `git worktree` escrevem em `.git`, que é protegido. Peça aprovação para rodar o comando fora do sandbox. O mesmo vale para rede: `gh`, `az`, restaurar pacotes.
+- Se o `project.md` puser a worktree da implementação fora do projeto, gravar nela também pede aprovação. No padrão, `.lstack/<id>/worktree`, só o git pede.
 - Essa aprovação é do comando. Ela não substitui a Parada 1 nem a Parada 2.
 - O que o LStack gera no projeto (`lstack/`, `skills/verify-<app>`) vai sempre em `.claude/`, porque `.agents` e `.codex` são protegidos. O Codex pode não listar a `verify-<app>`: leia-a pelo caminho.
 - O Codex não restringe ferramentas por agente. Depois de um investigador, revisor ou verificador, confira com `git status` que o projeto não mudou.
