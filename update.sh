@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atualiza o LStack onde ele já está instalado. No Windows, rode com o Git Bash.
+# Atualiza o LStack onde ele já está instalado. No PowerShell ou no cmd, use update.cmd.
 #
 # Uso:
 #   ./update.sh [--project <repo>]... [--no-pull] [--force]
