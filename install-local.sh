@@ -184,4 +184,4 @@ if [ "$copied" = 1 ]; then
 fi
 
 if [ "$codex" = 1 ]; then p='$'; else p='/'; fi
-echo "pronto. Em cada projeto, rode ${p}setup-lstack e depois ${p}creator-verification-skill."
+echo "pronto. Em cada projeto, rode ${p}setup-lstack e depois ${p}create-verification-skill."

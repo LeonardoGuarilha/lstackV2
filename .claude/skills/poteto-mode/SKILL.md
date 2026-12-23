@@ -74,7 +74,7 @@ Regras:
 Comum a todos os playbooks, depois da Parada 1 e do plano fechado.
 
 1. **Implementar:** prepare a **Worktree da implementação** e chame o agente `lstack-implementador` nela. Com `tasks.md`, siga o **Ciclo por task**, que inclui a verificação de cada feature.
-2. **Verificar:** um novo `lstack-verificador` roda o mesmo caso da linha de base e aplica a prova do playbook. FAIL volta ao passo 1. No segundo FAIL, não tente a terceira correção: siga **Dois FAILs**. INCONCLUSIVO não é PASS: resolva o que faltou ou pare.
+2. **Verificar:** um novo `lstack-verificador` roda o mesmo caso da linha de base e aplica a prova do playbook. Se a falha é da skill `verify-<app>` ou do script, e não da aplicação, siga **Quando a verificação falha** da `create-verification-skill`: não conta como FAIL. FAIL volta ao passo 1. No segundo FAIL, não tente a terceira correção: siga **Dois FAILs**. INCONCLUSIVO não é PASS: resolva o que faltou ou pare.
    - **Teste de regressão**, se houver: rode você mesmo, em um `git worktree` temporário, separado do da implementação, no commit do teste (falha) e no da correção (passa).
    - **Prova do `blast-radius`**, se houver: rode de novo o script no commit implementado.
 3. **Revisar:** skill `interrogate`, com a branch da implementação e a de destino como alvo. Achado confirmado volta ao passo 1.

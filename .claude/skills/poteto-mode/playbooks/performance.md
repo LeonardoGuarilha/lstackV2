@@ -4,7 +4,7 @@
 **Prova:** a meta é atingida na mesma medição, com o mesmo resultado funcional.
 
 1. **Enquadrar:** qual operação, qual volume, quanto demora ou consome hoje e qual é a meta. Se o usuário não tiver meta, proponha uma e confirme.
-2. **Caso de medição:** skill `creator-verification-skill`. Defina métrica, massa, ambiente, aquecimento e número de repetições. Inclua a conferência do resultado funcional. O caso também precisa:
+2. **Caso de medição:** skill `create-verification-skill`. Defina métrica, massa, ambiente, aquecimento e número de repetições. Inclua a conferência do resultado funcional. O caso também precisa:
    - **contar erros:** falha, timeout e retry distorcem o tempo. Medição com erro não vale.
    - **provar que o trabalho aconteceu** dentro do trecho medido: linhas gravadas, bytes lidos, requisição que chegou. Consulta que ninguém enumera e resultado vindo de cache dão número bom sem trabalho.
    - **rodar como em produção:** build Release, mesma configuração e cache no estado que o cliente encontra.

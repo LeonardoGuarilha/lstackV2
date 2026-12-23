@@ -8,7 +8,7 @@ A estrutura muda, o comportamento não.
 1. **Enquadrar:** o que está difícil hoje e como fica melhor depois. Sem ganho concreto, diga que não vale a pena e pare.
 2. **Mapear:** skill `how`. Liste entradas, saídas, efeitos no banco e todos os chamadores, inclusive por reflexão, configuração, texto e SQL.
 3. **Entender a decisão:** skill `why` no que parece estranho ou sobrando. Pode ser uma restrição herdada.
-4. **Caso de equivalência:** skill `creator-verification-skill`. O caso registra o comportamento atual, esquisitices incluídas. Onde faltar teste automatizado, planeje um que fixe o comportamento, em commit anterior à mudança.
+4. **Caso de equivalência:** skill `create-verification-skill`. O caso registra o comportamento atual, esquisitices incluídas. Onde faltar teste automatizado, planeje um que fixe o comportamento, em commit anterior à mudança.
 5. **Linha de base:** agente `lstack-verificador` roda o caso no código atual e guarda as saídas para comparar.
 6. **Soluções:** skill `arena`, só se houver mais de um desenho razoável. O plano só vai ao implementador depois da Parada 1.
 7. **Impacto:** skill `blast-radius` sobre o plano escolhido. Dispense, com o motivo, se a mudança fica dentro de um método ou classe privada.

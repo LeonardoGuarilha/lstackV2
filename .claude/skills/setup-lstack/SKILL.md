@@ -51,4 +51,4 @@ Grave em `.claude/lstack/project.md`. Nunca grave senha: registre o nome da vari
 
 ## 3. Fim
 
-Mostre o resumo. Se não existir `.claude/skills/verify-*`, sugira `/creator-verification-skill` antes do primeiro ticket.
+Mostre o resumo. Se não existir `.claude/skills/verify-*`, sugira `/create-verification-skill` antes do primeiro ticket.
