@@ -6,7 +6,7 @@ argument-hint: "<arquivo:linha, função ou regra>"
 
 # Why
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 Alvo: $ARGUMENTS
 

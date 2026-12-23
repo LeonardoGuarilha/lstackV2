@@ -6,7 +6,7 @@ argument-hint: "<problema relatado> | continuar <id>"
 
 # Diagnose
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 Problema: $ARGUMENTS
 
@@ -51,7 +51,7 @@ Se houver log do cliente, ache o último passo com rastro de sucesso e o primeir
 
 Grave fatos e mapa em `.lstack/<id>/`. Lance em paralelo um `lstack-investigador` por camada:
 
-1. **Código e lógica:** erro de lógica, tratamento de erro, concorrência, caminho por versão. Nos trechos suspeitos, siga também `.claude/skills/why/SKILL.md` (mudança recente, correção antiga com efeito colateral).
+1. **Código e lógica:** erro de lógica, tratamento de erro, concorrência, caminho por versão. Nos trechos suspeitos, siga também a skill `why` (mudança recente, correção antiga com efeito colateral).
 2. **Dado de entrada:** DicomTags e campos que a rotina lê. Com um arquivo de exemplo, despeje as tags (`dcmdump` ou a biblioteca DICOM do projeto) e compare com um que funciona.
 3. **Banco de dados:** consultas, locks, timeouts, índices, collation, truncamento, versão do schema.
 4. **Ambiente e infra:** rede, antivírus e EDR, firewall, SO, permissões, recursos.
@@ -59,9 +59,9 @@ Grave fatos e mapa em `.lstack/<id>/`. Lance em paralelo um `lstack-investigador
 
 Se o problema for claramente restrito, junte as camadas em 2 ou 3 caçadores e diga o que juntou.
 
-Pedido comum:
+Pedido comum. Troque cada `<caminho>` pelo caminho absoluto; o catálogo é [references/causes-catalog.md](references/causes-catalog.md) e a skill `why`, para a camada de código, é [../why/SKILL.md](../why/SKILL.md), ambos a partir da pasta desta skill:
 
-> Fatos: `<caminho>`. Mapa: `<caminho>`. Catálogo: `.claude/skills/diagnose/references/causes-catalog.md`. Sua camada: `<camada>`. Código: `<caminho>` (versão `<versão>`).
+> Fatos: `<caminho>`. Mapa: `<caminho>`. Catálogo: `<caminho>`. Sua camada: `<camada>`. Código: `<caminho>` (versão `<versão>`).
 > Liste toda hipótese plausível da sua camada que produziria **exatamente** este sintoma. Para cada uma: mecanismo (do gatilho ao sintoma), passo do mapa, âncora `arquivo:linha`, fatos que explica e que contradiz, **assinatura** (o que mais seria verdade se fosse a causa) e **checagem discriminante** (a observação mais barata que confirma ou derruba, onde rodar, comando exato).
 > Marque cada afirmação como `lido no código`, `testado localmente` ou `inferido`. Não descarte nada por parecer improvável.
 

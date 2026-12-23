@@ -6,7 +6,7 @@ argument-hint: "<pedido, ticket ou assunto>"
 
 # Discovery
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 Pedido: $ARGUMENTS
 

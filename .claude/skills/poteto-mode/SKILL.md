@@ -7,7 +7,7 @@ argument-hint: "<pedido ou ticket> | continuar <id>"
 
 # Poteto mode
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](codex.md).
 
 Pedido: $ARGUMENTS
 

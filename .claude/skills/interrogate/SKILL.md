@@ -6,7 +6,7 @@ argument-hint: "[branch, PR ou diff]"
 
 # Interrogate
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 Alvo: $ARGUMENTS (vazio: diff da branch atual contra a branch de destino)
 
