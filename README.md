@@ -71,7 +71,7 @@ flowchart TD
 
 ## Instalar
 
-Nesta pasta os comandos já funcionam. Para usar em outros projetos, clone o LStack e rode o instalador. É o mesmo comando no macOS, no Linux e no Windows (no **Git Bash**, que vem com o Git):
+Nesta pasta os comandos já funcionam. Para usar em outros projetos, clone o LStack e rode o instalador. No macOS, no Linux e no Git Bash, use os comandos abaixo. No **PowerShell ou cmd do Windows**, troque `./install-local.sh` por `.\install-local.cmd`, com as mesmas flags:
 
 | comando | instala |
 | --- | --- |
@@ -184,12 +184,15 @@ Para desinstalar tudo, das duas ferramentas de uma vez, use o `uninstall.sh`. Se
 
 ### Windows e observações
 
-Para rodar a partir do PowerShell:
+No PowerShell ou no cmd, use os `.cmd`, que rodam o `.sh` de mesmo nome com o Git Bash (vem com o [Git for Windows](https://git-scm.com/download/win)). Chamar o `.sh` direto só o abre no editor.
 
 ```powershell
-& "C:\Program Files\Git\bin\bash.exe" ./install-local.sh --project "C:\caminho\do\projeto"
+.\install-local.cmd --project "C:\caminho\do\projeto"
+.\update.cmd
+.\uninstall.cmd --project "C:\caminho\do\projeto"
 ```
 
+- **Caminho entre aspas:** não termine com `\`, porque a barra final escapa as aspas.
 - **Instalação de usuário:** usa symlinks, então editar ou trocar de branch no clone vale na hora em todos os projetos. O `update.sh` ainda é necessário quando entra ou sai skill ou agente, e no Codex, em que os agentes são gerados.
 - **Windows sem Modo de Desenvolvedor:** o symlink não é permitido e o instalador copia. Para atualizar, use sempre o `update.sh`, não só o `git pull`.
 - **Skill com o mesmo nome:** se você já tem uma `how` ou `why` sua, por exemplo, o instalador para sem alterar nada.

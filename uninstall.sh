@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Desinstala o LStack do Claude Code e do Codex. No Windows, rode com o Git Bash.
+# Desinstala o LStack do Claude Code e do Codex. No PowerShell ou no cmd, use uninstall.cmd.
 #
 # Uso:
 #   ./uninstall.sh [--project <repo>]... [--purge] [--yes]

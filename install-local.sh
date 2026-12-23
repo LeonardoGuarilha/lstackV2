@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o LStack a partir deste clone. No Windows, rode com o Git Bash.
+# Instala o LStack a partir deste clone. No PowerShell ou no cmd, use install-local.cmd.
 #
 # Uso:
 #   ./install-local.sh [--codex] [--project <repo>] [--remove]
