@@ -71,7 +71,9 @@ flowchart TD
 
 ## Instalar
 
-Nesta pasta os comandos já funcionam. Para usar em um projeto, com as duas ferramentas:
+Nesta pasta os comandos já funcionam. Para usar em um projeto, com as duas ferramentas, rode a partir dela.
+
+macOS e Linux:
 
 ```bash
 P=/caminho/do/projeto
@@ -82,9 +84,26 @@ cp -R .codex/agents $P/.codex/
 [ -e $P/.codex/config.toml ] || cp .codex/config.toml $P/.codex/
 ```
 
+Windows, no PowerShell:
+
+```powershell
+$P = "C:\caminho\do\projeto"
+New-Item -ItemType Directory -Force "$P\.claude", "$P\.agents", "$P\.codex" | Out-Null
+Copy-Item .claude\skills, .claude\agents "$P\.claude\" -Recurse -Force
+Copy-Item .codex\agents "$P\.codex\" -Recurse -Force
+if (!(Test-Path "$P\.codex\config.toml")) { Copy-Item .codex\config.toml "$P\.codex\" }
+if (!(Test-Path "$P\.agents\skills")) { cmd /c mklink /D "$P\.agents\skills" "..\.claude\skills" }
+```
+
+O `mklink` cria o link das skills do Codex e exige o Modo de Desenvolvedor ou o PowerShell como administrador. Sem nenhum dos dois, crie uma junção, que só vale nessa máquina e não deve ir para o commit:
+
+```powershell
+New-Item -ItemType Junction -Path "$P\.agents\skills" -Target "$P\.claude\skills"
+```
+
 - Se o projeto já tem `.codex/config.toml`, acrescente `omit_skill_descriptions = false` em `[features]` e `max_concurrent_threads_per_session = 5` em `[agents]`.
 - Se já tem uma pasta `.agents/skills`, crie dentro dela um link para cada skill: `ln -s ../../.claude/skills/how how`. Inclua depois a `verify-<app>`.
-- No Windows, o link do git exige o Modo de Desenvolvedor e `git config core.symlinks true`.
+- No Windows, para versionar o link ou receber o de um clone, use o Modo de Desenvolvedor e `git config core.symlinks true` no projeto.
 
 Depois, no projeto (no Codex, com `$`):
 
