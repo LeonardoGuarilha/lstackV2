@@ -73,21 +73,35 @@ Regras:
 
 Comum a todos os playbooks, depois da Parada 1 e do plano fechado.
 
-1. **Implementar:** agente `lstack-implementador`, em branch própria. Com `tasks.md`, siga o **Ciclo por task**, que inclui a verificação de cada feature.
+1. **Implementar:** prepare a **Worktree da implementação** e chame o agente `lstack-implementador` nela. Com `tasks.md`, siga o **Ciclo por task**, que inclui a verificação de cada feature.
 2. **Verificar:** um novo `lstack-verificador` roda o mesmo caso da linha de base e aplica a prova do playbook. FAIL volta ao passo 1. No segundo FAIL, não tente a terceira correção: siga **Dois FAILs**. INCONCLUSIVO não é PASS: resolva o que faltou ou pare.
-   - **Teste de regressão**, se houver: rode você mesmo, em um `git worktree`, no commit do teste (falha) e no da correção (passa).
+   - **Teste de regressão**, se houver: rode você mesmo, em um `git worktree` temporário, separado do da implementação, no commit do teste (falha) e no da correção (passa).
    - **Prova do `blast-radius`**, se houver: rode de novo o script no commit implementado.
-3. **Revisar:** skill `interrogate`. Achado confirmado volta ao passo 1.
+3. **Revisar:** skill `interrogate`, com a branch da implementação e a de destino como alvo. Achado confirmado volta ao passo 1.
 4. **Verificação final:** rode o caso de novo no commit que vai para o PR.
 5. **Parada 2:** mostre antes e depois, o diff e o texto do PR. Push e PR só com autorização.
 6. **PR:** siga [pr.md](pr.md).
+7. **Limpar:** com o PR aberto, remova a worktree da implementação com `git worktree remove`, sem `--force`. Se o git recusar, mostre o que sobrou e pergunte. A branch fica. Sem PR, a worktree também fica: diga o caminho.
+
+### Worktree da implementação
+
+A implementação não mexe no checkout do usuário. Uma worktree por `<id>`, criada por você e usada em todas as tasks. Não use o isolamento por agente (`isolation: "worktree"`), que cria uma para cada chamada.
+
+1. **Criar:** `git worktree add --no-track -b <branch> .lstack/<id>/worktree <base>`. A base é a branch de destino atualizada; no backport, a de manutenção. Antes, confira com `git check-ignore` que `.lstack/` está ignorada; se não estiver, inclua-a no `info/exclude` do git.
+2. **Preparar:** copie os arquivos locais listados em `project.md` e restaure os pacotes. Rode build e testes antes de qualquer mudança: falha que já existe na base não é da implementação. Registre-a e, se ela impedir validar a mudança, pare.
+3. **Registrar** no `estado.md`: branch, commit da base e caminho absoluto da worktree.
+4. **Passar ao implementador** os caminhos absolutos da worktree e do que só existe no checkout principal: `.lstack/<id>/`, `project.md` e o caso. Evidências, `estado.md` e `tasks.md` ficam sempre no checkout principal.
+
+Com `continuar <id>`, use a worktree registrada. Se ela não existir mais, recrie a partir da branch, sem `-b`: `git worktree add <caminho> <branch>`. Se a branch já está em uso em outro checkout, continue nele.
+
+O `project.md` pode mudar o local ou pedir `checkout atual`. Neste caso, crie a branch no próprio checkout, só se ele não tiver mudança sem commit; se tiver, pergunte. Não há worktree para limpar no fim.
 
 ### Ciclo por task
 
 Uma task por vez, na ordem do `tasks.md`:
 
 1. Marque a task como em andamento e chame o `lstack-implementador` só com ela: a spec, a feature, o critério de pronto e os commits anteriores.
-2. Confira você mesmo: um único commit novo, diff dentro do escopo, build, testes e o comando do critério de pronto. Se falhar, a task continua aberta e o implementador corrige com `git commit --amend`.
+2. Confira você mesmo, na worktree da implementação: um único commit novo, diff dentro do escopo, build, testes e o comando do critério de pronto. Se falhar, a task continua aberta e o implementador corrige com `git commit --amend`.
 3. Registre status e SHA no `tasks.md`. Só então comece a próxima.
 4. Na última task da feature, um novo `lstack-verificador` roda os cenários dela. Só comece a próxima feature com PASS. Se há uma só feature, esta verificação é o passo 2 da Entrega: não rode duas vezes.
 
