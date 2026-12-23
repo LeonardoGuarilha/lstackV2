@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup do LStack
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 ## 1. Modelos
 

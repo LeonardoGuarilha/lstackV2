@@ -71,63 +71,76 @@ flowchart TD
 
 ## Instalar
 
-Nesta pasta os comandos já funcionam. Para usar em um projeto, com as duas ferramentas, rode a partir dela.
+Nesta pasta os comandos já funcionam. Para usar em outros projetos, clone o LStack e rode o instalador. É o mesmo comando no macOS, no Linux e no Windows (no **Git Bash**, que vem com o Git):
 
-macOS e Linux:
+| comando | instala |
+| --- | --- |
+| `./install-local.sh` | Claude Code, em todos os seus projetos |
+| `./install-local.sh --codex` | Codex, em todos os seus projetos |
+| `./install-local.sh --project <repo>` | Claude Code, só no projeto, para versionar com o time |
+| `./install-local.sh --codex --project <repo>` | Codex, só no projeto |
+
+Para usar as duas ferramentas, rode com e sem `--codex`.
+
+Flags, que podem ser combinadas:
+
+| flag | o que faz |
+| --- | --- |
+| (nenhuma) | Claude Code, no usuário: symlinks em `~/.claude/skills` e `~/.claude/agents` |
+| `--codex` | troca o alvo para o Codex: `.agents/skills` e agentes TOML em `.codex/agents` |
+| `--project <repo>` | instala no projeto, como cópia, em vez de no usuário |
+| `--remove` | desfaz a instalação do alvo escolhido pelas outras flags |
+| `-h`, `--help` | mostra a ajuda |
+
+Exemplo, do clone ao uso em um projeto com as duas ferramentas:
 
 ```bash
-P=/caminho/do/projeto
-mkdir -p $P/.claude $P/.agents $P/.codex
-cp -R .claude/skills .claude/agents $P/.claude/
-cp -R .codex/agents $P/.codex/
-[ -e $P/.agents/skills ] || cp -RP .agents/skills $P/.agents/
-[ -e $P/.codex/config.toml ] || cp .codex/config.toml $P/.codex/
+git clone https://github.com/LeonardoGuarilha/lstackV2.git
+cd lstackV2
+./install-local.sh --project /caminho/do/projeto           # Claude Code
+./install-local.sh --codex --project /caminho/do/projeto   # Codex
 ```
 
-Windows, no PowerShell:
+Para atualizar, rode `git pull` e os mesmos comandos. Para remover:
+
+```bash
+./install-local.sh --remove                                         # Claude Code, no usuário
+./install-local.sh --codex --project /caminho/do/projeto --remove   # Codex, no projeto
+```
+
+Para rodar a partir do PowerShell:
 
 ```powershell
-$P = "C:\caminho\do\projeto"
-New-Item -ItemType Directory -Force "$P\.claude", "$P\.agents", "$P\.codex" | Out-Null
-Copy-Item .claude\skills, .claude\agents "$P\.claude\" -Recurse -Force
-Copy-Item .codex\agents "$P\.codex\" -Recurse -Force
-if (!(Test-Path "$P\.codex\config.toml")) { Copy-Item .codex\config.toml "$P\.codex\" }
-if (!(Test-Path "$P\.agents\skills")) { cmd /c mklink /D "$P\.agents\skills" "..\.claude\skills" }
+& "C:\Program Files\Git\bin\bash.exe" ./install-local.sh --project "C:\caminho\do\projeto"
 ```
 
-O `mklink` cria o link das skills do Codex e exige o Modo de Desenvolvedor ou o PowerShell como administrador. Sem nenhum dos dois, crie uma junção, que só vale nessa máquina e não deve ir para o commit:
+- **Atualizar:** a instalação de usuário usa symlinks, então `git pull` no clone atualiza as skills. Rode o instalador de novo se entrar skill ou agente novo, e sempre no Codex (os agentes são gerados) e nos projetos (são cópias).
+- **Windows sem Modo de Desenvolvedor:** o symlink não é permitido e o instalador copia. Rode de novo depois de cada `git pull`.
+- **Skill com o mesmo nome:** se você já tem uma `how` ou `why` sua, por exemplo, o instalador para sem alterar nada.
+- **Cópias:** o que você editar nas skills do LStack dentro de um projeto é substituído na próxima instalação.
+- **Codex com `config.toml` próprio:** o instalador não mexe nele e mostra as linhas que faltam.
 
-```powershell
-New-Item -ItemType Junction -Path "$P\.agents\skills" -Target "$P\.claude\skills"
-```
-
-- Se o projeto já tem `.codex/config.toml`, acrescente `omit_skill_descriptions = false` em `[features]` e `max_concurrent_threads_per_session = 5` em `[agents]`.
-- Se já tem uma pasta `.agents/skills`, crie dentro dela um link para cada skill: `ln -s ../../.claude/skills/how how`. Inclua depois a `verify-<app>`.
-- No Windows, para versionar o link ou receber o de um clone, use o Modo de Desenvolvedor e `git config core.symlinks true` no projeto.
-
-Depois, no projeto (no Codex, com `$`):
+Depois, em cada projeto (no Codex, com `$`):
 
 ```text
 /setup-lstack
 /creator-verification-skill
 ```
 
-Projeto que já usa o LStack no Claude Code: rode os mesmos comandos de cópia e depois o setup de novo, para preencher os modelos do Codex em `.claude/lstack/models.md`.
-
 ## Claude Code e Codex
 
-O conteúdo fica só em `.claude/`, e um ticket começado em uma ferramenta pode continuar na outra com `continuar <id>`.
+As skills são as mesmas, e um ticket começado em uma ferramenta pode continuar na outra com `continuar <id>`.
 
 | | Claude Code | Codex |
 | --- | --- | --- |
-| skills | `.claude/skills` | `.agents/skills`, link para a mesma pasta |
-| agentes | `.claude/agents/*.md` | `.codex/agents/*.toml`, que mandam ler o `.md` |
+| skills | `.claude/skills` | `.agents/skills` |
+| agentes | `.claude/agents/*.md` | `.codex/agents/*.toml`, gerados a partir do `.md` |
 | modelos por papel | `.claude/lstack/models.md` | o mesmo arquivo, em colunas próprias |
 | adaptações | | [codex.md](.claude/skills/poteto-mode/codex.md) |
 
 Diferenças no Codex:
 
-- Marque o projeto como confiável ao abrir. Sem isso ele ignora `.codex/`, e os agentes não aparecem.
+- Marque o projeto como confiável ao abrir. Sem isso ele ignora o `.codex/` do projeto, e os agentes instalados nele não aparecem.
 - `git commit` e `git worktree` pedem aprovação, porque o sandbox protege `.git`.
 - Os agentes que só leem seguem essa regra por instrução. No Claude Code, as ferramentas de edição são bloqueadas.
 

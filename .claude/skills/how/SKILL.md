@@ -6,7 +6,7 @@ argument-hint: "<fluxo, sintoma ou pergunta>"
 
 # How
 
-No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+No Codex, leia antes [codex.md](../poteto-mode/codex.md).
 
 Alvo: $ARGUMENTS
 
