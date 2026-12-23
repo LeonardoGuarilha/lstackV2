@@ -14,7 +14,7 @@ No Codex, troque a `/` por `$`: `$poteto-mode <pedido>`, `$how`, `$diagnose`.
 | `/diagnose` | problema no cliente sem causa conhecida: hipóteses em todas as camadas e roteiro de coleta |
 | `/how` | como o fluxo funciona e qual é a causa raiz |
 | `/why` | por que a lógica existe (commit, PR, ticket) |
-| `/creator-verification-skill` | cria o passo a passo que reproduz o problema na aplicação |
+| `/create-verification-skill` | cria o passo a passo que reproduz o problema na aplicação e corrige a skill `verify-<app>` desatualizada |
 | `/arena` | três soluções diferentes e a escolha da melhor |
 | `/blast-radius` | o que a mudança pode quebrar fora do diff, com prova executada |
 | `/interrogate` | dois revisores independentes |
@@ -113,7 +113,7 @@ Flags, que podem ser combinadas:
 
    ```text
    /setup-lstack                   diga que usa as duas ferramentas
-   /creator-verification-skill     quando a aplicação já subir
+   /create-verification-skill      quando a aplicação já subir
    ```
 
 3. Na primeira vez no Codex, marque o projeto como confiável.

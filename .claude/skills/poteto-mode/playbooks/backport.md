@@ -7,7 +7,7 @@ Levar uma correção que já existe para a versão do cliente.
 
 1. **Enquadrar:** versão do cliente, versão corrigida e branch de destino, conforme `.claude/lstack/project.md`. Se não houver branch de manutenção para essa versão, pergunte de onde ela deve sair.
 2. **Achar a correção:** skill `why` no trecho, para chegar ao commit e ao PR. Confirme que é ela que corrige: o caso dá FAIL no commit anterior e PASS nela. Se vier do playbook de bug, reaproveite o caso e as evidências.
-3. **Caso:** se ainda não existir, skill `creator-verification-skill`.
+3. **Caso:** se ainda não existir, skill `create-verification-skill`.
 4. **Linha de base:** agente `lstack-verificador` roda o caso na versão do cliente e na corrigida.
 5. **Dependências:** skill `how`, comparando as duas versões. Procure commits de que a correção depende, correções posteriores no mesmo trecho, migração de banco, configuração e versão de biblioteca.
 6. **Impacto:** skill `blast-radius`, com os commits que entram e a versão de destino. O que era seguro na versão de origem pode não ser nesta.

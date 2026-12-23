@@ -6,7 +6,7 @@
 1. **Enquadrar:** sintoma, comportamento esperado, versão do cliente e ambiente. Pergunte só o que bloqueia.
 2. **Investigar:** skill `how`.
 3. **Entender a decisão:** skill `why` no trecho suspeito.
-4. **Caso de reprodução:** skill `creator-verification-skill`.
+4. **Caso de reprodução:** skill `create-verification-skill`.
 5. **Linha de base:** agente `lstack-verificador` roda o caso na versão do cliente e na última.
    - FAIL nas duas: siga.
    - FAIL no cliente e PASS na última: já foi corrigido. Ache o commit e proponha o playbook [backport](backport.md).
