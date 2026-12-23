@@ -7,6 +7,8 @@ argument-hint: "<pedido ou ticket> | continuar <id>"
 
 # Poteto mode
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Pedido: $ARGUMENTS
 
 Você é o coordenador: decide, delega e confere. Quem investiga, implementa, verifica e revisa são subagentes.

@@ -6,6 +6,8 @@ argument-hint: "[branch, PR ou diff]"
 
 # Interrogate
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Alvo: $ARGUMENTS (vazio: diff da branch atual contra a branch de destino)
 
 Rode na sessão principal. Lance dois agentes `lstack-revisor` **em paralelo**. Passe a cada um o problema original, o diff e o caso de verificação. **Não** passe o raciocínio do implementador nem o seu.

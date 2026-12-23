@@ -1,8 +1,10 @@
 # LStack
 
-Playbook de desenvolvimento para Claude Code: investigar, reproduzir, corrigir, verificar e revisar, com evidências.
+Playbook de desenvolvimento para Claude Code e Codex: investigar, reproduzir, corrigir, verificar e revisar, com evidências.
 
 ## Comandos
+
+No Codex, troque a `/` por `$`: `$poteto-mode <pedido>`, `$how`, `$diagnose`.
 
 | comando | o que faz |
 | --- | --- |
@@ -69,21 +71,50 @@ flowchart TD
 
 ## Instalar
 
-Nesta pasta os comandos já funcionam. Para usar em um projeto:
+Nesta pasta os comandos já funcionam. Para usar em um projeto, com as duas ferramentas:
 
 ```bash
-mkdir -p /caminho/do/projeto/.claude
-cp -R .claude/skills .claude/agents /caminho/do/projeto/.claude/
+P=/caminho/do/projeto
+mkdir -p $P/.claude $P/.agents $P/.codex
+cp -R .claude/skills .claude/agents $P/.claude/
+cp -R .codex/agents $P/.codex/
+[ -e $P/.agents/skills ] || cp -RP .agents/skills $P/.agents/
+[ -e $P/.codex/config.toml ] || cp .codex/config.toml $P/.codex/
 ```
 
-Depois, no projeto:
+- Se o projeto já tem `.codex/config.toml`, acrescente `omit_skill_descriptions = false` em `[features]` e `max_concurrent_threads_per_session = 5` em `[agents]`.
+- Se já tem uma pasta `.agents/skills`, crie dentro dela um link para cada skill: `ln -s ../../.claude/skills/how how`. Inclua depois a `verify-<app>`.
+- No Windows, o link do git exige o Modo de Desenvolvedor e `git config core.symlinks true`.
+
+Depois, no projeto (no Codex, com `$`):
 
 ```text
 /setup-lstack
 /creator-verification-skill
 ```
 
+Projeto que já usa o LStack no Claude Code: rode os mesmos comandos de cópia e depois o setup de novo, para preencher os modelos do Codex em `.claude/lstack/models.md`.
+
+## Claude Code e Codex
+
+O conteúdo fica só em `.claude/`, e um ticket começado em uma ferramenta pode continuar na outra com `continuar <id>`.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| skills | `.claude/skills` | `.agents/skills`, link para a mesma pasta |
+| agentes | `.claude/agents/*.md` | `.codex/agents/*.toml`, que mandam ler o `.md` |
+| modelos por papel | `.claude/lstack/models.md` | o mesmo arquivo, em colunas próprias |
+| adaptações | | [codex.md](.claude/skills/poteto-mode/codex.md) |
+
+Diferenças no Codex:
+
+- Marque o projeto como confiável ao abrir. Sem isso ele ignora `.codex/`, e os agentes não aparecem.
+- `git commit` e `git worktree` pedem aprovação, porque o sandbox protege `.git`.
+- Os agentes que só leem seguem essa regra por instrução. No Claude Code, as ferramentas de edição são bloqueadas.
+
 ## Exemplos
+
+No Codex, os mesmos pedidos com `$`: `$poteto-mode continuar BUG-123`.
 
 ```text
 /poteto-mode BUG-123: cliente na 4.2 diz que o total sai errado em pedidos com mais de 500 itens

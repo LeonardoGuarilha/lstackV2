@@ -6,6 +6,8 @@ argument-hint: "<problema relatado> | continuar <id>"
 
 # Diagnose
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 Problema: $ARGUMENTS
 
 Não chute e não pare na primeira hipótese plausível. Trate o problema como um **diagnóstico diferencial**: toda causa possível entra na lista, cada uma é confrontada com os fatos, e o que sobra vem ranqueado, com a checagem mais barata que separa uma da outra.

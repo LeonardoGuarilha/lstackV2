@@ -6,27 +6,34 @@ disable-model-invocation: true
 
 # Setup do LStack
 
+No Codex, leia antes `.claude/skills/poteto-mode/codex.md`.
+
 ## 1. Modelos
 
-| papel | usado por | modelo | esforço |
-| --- | --- | --- | --- |
-| discovery | discovery | opus | medium |
-| investigador | how, why | opus | high |
-| arena-1 | arena | opus | high |
-| arena-2 | arena | fable | high |
-| arena-3 | arena | sonnet | high |
-| implementador | poteto-mode | opus | high |
-| verificador | verificação | sonnet | high |
-| revisor-coerencia | interrogate | opus | high |
-| revisor-quebra | interrogate, blast-radius | fable | high |
+| papel | usado por | Claude | esforço | Codex | esforço |
+| --- | --- | --- | --- | --- | --- |
+| discovery | discovery | opus | medium | gpt-6.2-sol | medium |
+| investigador | how, why, diagnose | opus | high | gpt-6.2-sol | high |
+| arena-1 | arena | opus | high | gpt-6.2-sol | high |
+| arena-2 | arena | fable | high | gpt-6.3-astra | medium |
+| arena-3 | arena | sonnet | high | gpt-6.1-terra | high |
+| implementador | poteto-mode | opus | high | gpt-6.2-sol | high |
+| verificador | verificação | sonnet | high | gpt-6.2-sol | medium |
+| revisor-coerencia | interrogate | opus | high | gpt-6.2-sol | high |
+| revisor-quebra | interrogate, blast-radius | fable | high | gpt-6.3-astra | medium |
 
-A tabela é o preset **Equilibrado**. Pergunte com `AskUserQuestion`:
+A tabela é o preset **Equilibrado**. Pergunte primeiro se o usuário usa Claude, Codex ou os dois, e faça as perguntas abaixo para cada ferramenta usada. Pergunte com `AskUserQuestion`:
 
-1. Preset: **Equilibrado**, **Econômico** (sonnet em todos os papéis, haiku em arena-3, esforço medium) ou **Máximo** (mesmos modelos do Equilibrado, esforço xhigh).
-2. Qual modelo (`opus`, `sonnet`, `haiku`, `fable`) e qual esforço (`low`, `medium`, `high`, `xhigh`, `max`) usar no `discovery`. Essa escolha vale acima do preset.
+1. Preset:
+   - **Equilibrado.**
+   - **Econômico:** esforço medium. No Claude, sonnet em todos os papéis e haiku em arena-3. No Codex, gpt-6.2-sol em todos e gpt-6-luna em arena-3.
+   - **Máximo:** mesmos modelos do Equilibrado, esforço xhigh. No Codex, os esforços disponíveis do gpt-6.3-astra dependem do plano.
+2. Qual modelo e qual esforço usar no `discovery`. Essa escolha vale acima do preset.
+   - **Claude:** `opus`, `sonnet`, `haiku` ou `fable`; `low`, `medium`, `high`, `xhigh` ou `max`.
+   - **Codex:** os modelos que o `/model` mostra na conta; `low`, `medium`, `high`, `xhigh`, `max` ou `ultra`, conforme o modelo.
 3. Se quer trocar algum outro papel, qual e para qual modelo ou esforço.
 
-Grave a tabela completa em `.claude/lstack/models.md`. Avise que o coordenador é a própria sessão: o modelo dele se troca com `/model`.
+Grave a tabela completa em `.claude/lstack/models.md`, que serve às duas ferramentas. Se o arquivo já existir, altere só as colunas da ferramenta configurada. As colunas da que não foi configurada ficam com o Equilibrado. Avise que o coordenador é a própria sessão: o modelo dele se troca com `/model`.
 
 ## 2. Projeto
 
