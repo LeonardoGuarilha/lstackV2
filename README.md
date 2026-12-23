@@ -108,6 +108,22 @@ Para atualizar, rode `git pull` e os mesmos comandos. Para remover:
 ./install-local.sh --codex --project /caminho/do/projeto --remove   # Codex, no projeto
 ```
 
+Para desinstalar tudo, das duas ferramentas de uma vez, use o `uninstall.sh`. Sem `--yes`, ele só mostra o que seria removido:
+
+```bash
+./uninstall.sh --project /caminho/do/projeto                 # mostra
+./uninstall.sh --project /caminho/do/projeto --yes           # remove
+./uninstall.sh --project /caminho/do/projeto --purge --yes   # remove também o que o LStack gerou
+```
+
+| flag | o que faz |
+| --- | --- |
+| (nenhuma) | mostra o que sairia da instalação de usuário |
+| `--project <repo>` | inclui o projeto, além do usuário; pode repetir |
+| `--purge` | inclui o que foi gerado no projeto: `.claude/lstack/`, skills `verify-<app>`, `.lstack/` e os worktrees dentro dela. **O que não está no git se perde** |
+| `--yes` | remove de verdade |
+| `-h`, `--help` | mostra a ajuda |
+
 Para rodar a partir do PowerShell:
 
 ```powershell
