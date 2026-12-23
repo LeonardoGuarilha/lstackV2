@@ -92,16 +92,74 @@ Flags, que podem ser combinadas:
 | `--remove` | desfaz a instalação do alvo escolhido pelas outras flags |
 | `-h`, `--help` | mostra a ajuda |
 
-Exemplo, do clone ao uso em um projeto com as duas ferramentas:
+### Projeto novo, com Claude Code e Codex
 
-```bash
-git clone https://github.com/LeonardoGuarilha/lstackV2.git
-cd lstackV2
-./install-local.sh --project /caminho/do/projeto           # Claude Code
-./install-local.sh --codex --project /caminho/do/projeto   # Codex
-```
+1. Clone o LStack (só na primeira vez) e instale no projeto. A pasta do projeto precisa existir e, de preferência, já ser um repositório git:
 
-Para atualizar, rode `git pull` e os mesmos comandos. Para remover:
+   ```bash
+   git clone https://github.com/LeonardoGuarilha/lstackV2.git
+   cd lstackV2
+   ./install-local.sh --project /caminho/do/projeto           # Claude Code
+   ./install-local.sh --codex --project /caminho/do/projeto   # Codex
+   ```
+
+2. Abra uma das ferramentas **dentro do projeto** e configure. Basta em uma, porque as duas leem os mesmos arquivos (no Codex, com `$`):
+
+   ```text
+   /setup-lstack                   diga que usa as duas ferramentas
+   /creator-verification-skill     quando a aplicação já subir
+   ```
+
+3. Na primeira vez no Codex, marque o projeto como confiável.
+4. Faça o commit:
+
+   ```bash
+   cd /caminho/do/projeto
+   git add .claude .agents .codex .gitignore
+   git commit -m "Adiciona LStack"
+   ```
+
+### Atualizar projetos existentes
+
+O `update.sh` roda `git pull` no clone, atualiza as ferramentas já instaladas em cada destino e remove as skills e os agentes que saíram do LStack. Ele não faz commit: o git do projeto mostra só o que mudou.
+
+1. Liste seus projetos em `projetos.txt`, na pasta do LStack (só na primeira vez). O arquivo fica fora do git:
+
+   ```text
+   # um caminho por linha
+   ~/dev/projeto-a
+   /caminho/do/projeto-b
+   ```
+
+2. Atualize:
+
+   ```bash
+   ./update.sh                                # instalação de usuário e todos de projetos.txt
+   ./update.sh --project /caminho/do/projeto  # só este projeto
+   ```
+
+3. Em cada projeto, revise e faça o commit:
+
+   ```bash
+   git status
+   git diff
+   git add .claude .agents .codex
+   git commit -m "Atualiza LStack"
+   ```
+
+| flag | o que faz |
+| --- | --- |
+| (nenhuma) | instalação de usuário e projetos de `projetos.txt` |
+| `--project <repo>` | só o projeto indicado; pode repetir |
+| `--no-pull` | usa o clone como está, por exemplo para testar uma edição local |
+| `--force` | atualiza mesmo com mudança sem commit nos arquivos do LStack no projeto, que se perde |
+| `-h`, `--help` | mostra a ajuda |
+
+`models.md`, `project.md`, as skills `verify-<app>` e o andamento em `.lstack/` não são alterados, então não precisa repetir o `/setup-lstack`. Para usar mais uma ferramenta em um projeto, rode o `install-local.sh` dela uma vez.
+
+### Remover
+
+Para remover de um alvo:
 
 ```bash
 ./install-local.sh --remove                                         # Claude Code, no usuário
@@ -124,24 +182,19 @@ Para desinstalar tudo, das duas ferramentas de uma vez, use o `uninstall.sh`. Se
 | `--yes` | remove de verdade |
 | `-h`, `--help` | mostra a ajuda |
 
+### Windows e observações
+
 Para rodar a partir do PowerShell:
 
 ```powershell
 & "C:\Program Files\Git\bin\bash.exe" ./install-local.sh --project "C:\caminho\do\projeto"
 ```
 
-- **Atualizar:** a instalação de usuário usa symlinks, então `git pull` no clone atualiza as skills. Rode o instalador de novo se entrar skill ou agente novo, e sempre no Codex (os agentes são gerados) e nos projetos (são cópias).
-- **Windows sem Modo de Desenvolvedor:** o symlink não é permitido e o instalador copia. Rode de novo depois de cada `git pull`.
+- **Instalação de usuário:** usa symlinks, então editar ou trocar de branch no clone vale na hora em todos os projetos. O `update.sh` ainda é necessário quando entra ou sai skill ou agente, e no Codex, em que os agentes são gerados.
+- **Windows sem Modo de Desenvolvedor:** o symlink não é permitido e o instalador copia. Para atualizar, use sempre o `update.sh`, não só o `git pull`.
 - **Skill com o mesmo nome:** se você já tem uma `how` ou `why` sua, por exemplo, o instalador para sem alterar nada.
-- **Cópias:** o que você editar nas skills do LStack dentro de um projeto é substituído na próxima instalação.
+- **Cópias:** o que você editar nas skills do LStack dentro de um projeto é substituído na próxima atualização. Leve a mudança para o LStack.
 - **Codex com `config.toml` próprio:** o instalador não mexe nele e mostra as linhas que faltam.
-
-Depois, em cada projeto (no Codex, com `$`):
-
-```text
-/setup-lstack
-/creator-verification-skill
-```
 
 ## Claude Code e Codex
 
